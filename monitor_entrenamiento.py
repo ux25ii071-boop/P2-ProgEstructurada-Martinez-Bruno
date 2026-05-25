@@ -196,3 +196,35 @@ def analizar_rendimiento(lista_loss, lista_latencia):
           round(mediana, 3))
 
     return promedio
+
+"""
+1. Uso de Objetos y Métodos:
+En datetime.datetime.now(), el objeto o clase es
+datetime.datetime y el método es now().
+La biblioteca datetime nos permite trabajar con fechas
+y horas utilizando métodos ya programados.
+
+2. Diferenciación Técnica:
+Con import math debemos usar math.sqrt().
+Con from math import sqrt podemos usar solamente sqrt().
+La diferencia es que al importar el módulo completo
+debemos escribir el nombre del módulo antes de la función.
+
+3. Flujo y Lógica:
+Primero se generan datos aleatorios del entrenamiento.
+Después los valores loss se guardan en listas.
+Luego esas listas se analizan con statistics y finalmente
+se usan datos de predicción y reales para calcular RMSE.
+
+4. Mapeo de Tipos de Datos:
+Se utilizaron listas para guardar valores de loss y latencia.
+Las listas permiten almacenar múltiples datos relacionados
+y recorrerlos fácilmente con ciclos.
+
+5. Autoevaluación de Abstracción:
+No fue necesario programar manualmente la fórmula de
+desviación estándar porque la biblioteca statistics ya
+incluye esa funcionalidad. Esto representa el concepto
+de abstracción porque usamos herramientas ya construidas
+sin conocer toda su implementación interna.
+"""
