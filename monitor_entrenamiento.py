@@ -49,7 +49,31 @@ def calcular_rmse(predicciones, reales):
     Usa la biblioteca 'math'
     para calcular RMSE.
     """
-    pass
+
+    suma = 0
+
+    for i in range(len(predicciones)):
+
+        diferencia = reales[i] - predicciones[i]
+
+        cuadrado = math.pow(diferencia, 2)
+
+        suma += cuadrado
+
+    promedio = suma / len(predicciones)
+
+    rmse = math.sqrt(promedio)
+
+    epochs_recomendados = math.ceil(rmse * 10)
+
+    print("\n=== MÉTRICA RMSE ===")
+
+    print("RMSE:", round(rmse, 3))
+
+    print("Epochs recomendados:",
+          epochs_recomendados)
+
+    return rmse
 
 
 # 4. PROGRAMA PRINCIPAL
@@ -59,6 +83,21 @@ if __name__ == "__main__":
     print("INICIANDO SIMULADOR DE AGENTES DE IA")
     obtener_info_sistema()
     losses, latencias = simular_metricas_entrenamiento(MAX_EPOCHS)
+    promedio_loss = analizar_rendimiento(losses, latencias)
+
+    predicciones = [0.9, 0.8, 0.7, 0.6, 0.5]
+
+    reales = [1.0, 0.75, 0.72, 0.59, 0.48]
+
+    rmse = calcular_rmse(predicciones, reales)
+
+    if promedio_loss > UMBRAL_ERROR_CRITICO:
+
+        print("\nERROR CRÍTICO EN EL ENTRENAMIENTO")
+
+        sys.exit()
+
+    print("\nEntrenamiento finalizado correctamente.")
 
 def obtener_info_sistema():
     """
@@ -133,3 +172,27 @@ def simular_metricas_entrenamiento(cantidad_epochs):
     print("Tiempo total:", diferencia)
 
     return lista_loss, lista_latencia
+
+def analizar_rendimiento(lista_loss, lista_latencia):
+    """
+    Usa la biblioteca 'statistics'
+    para analizar el entrenamiento.
+    """
+
+    print("\nANÁLISIS DE RENDIMIENTO")
+
+    promedio = statistics.mean(lista_loss)
+
+    desviacion = statistics.stdev(lista_loss)
+
+    mediana = statistics.median(lista_latencia)
+
+    print("Promedio de loss:", round(promedio, 3))
+
+    print("Desviación estándar:",
+          round(desviacion, 3))
+
+    print("Mediana de latencia:",
+          round(mediana, 3))
+
+    return promedio
