@@ -57,3 +57,17 @@ def calcular_rmse(predicciones, reales):
 if __name__ == "__main__":
 
     print("INICIANDO SIMULADOR DE AGENTES DE IA")
+    obtener_info_sistema()
+def obtener_info_sistema():
+    """
+    Usa la biblioteca 'sys'
+    para validar el entorno de ejecución.
+    """
+
+    print("\nINFORMACIÓN DEL SISTEMA")
+
+    print("Plataforma:", sys.platform)
+
+    print("Versión de Python:", sys.version)
+
+    print("Argumentos del sistema:", sys.argv)
