@@ -58,6 +58,8 @@ if __name__ == "__main__":
 
     print("INICIANDO SIMULADOR DE AGENTES DE IA")
     obtener_info_sistema()
+    losses, latencias = simular_metricas_entrenamiento(MAX_EPOCHS)
+
 def obtener_info_sistema():
     """
     Usa la biblioteca 'sys'
@@ -71,3 +73,63 @@ def obtener_info_sistema():
     print("Versión de Python:", sys.version)
 
     print("Argumentos del sistema:", sys.argv)
+
+def simular_metricas_entrenamiento(cantidad_epochs):
+    """
+    Usa las bibliotecas 'random' y 'datetime'
+    para simular datos de entrenamiento.
+    """
+
+    lista_loss = []
+    lista_latencia = []
+
+    inicio = datetime.datetime.now()
+
+    print("\nINICIANDO ENTRENAMIENTO")
+
+    print("Hora de inicio:",
+          inicio.strftime("%d/%m/%Y %H:%M:%S"))
+
+    eventos = [
+        "Epoch exitoso",
+        "Gradiente inestable",
+        "Actualización de pesos",
+        "Entrenamiento estable"
+    ]
+
+    for epoch in range(1, cantidad_epochs + 1):
+
+        loss = random.uniform(0.10, 1.00)
+
+        probabilidad = random.random()
+
+        evento = random.choice(eventos)
+
+        latencia = random.uniform(0.5, 3.0)
+
+        lista_loss.append(loss)
+
+        lista_latencia.append(latencia)
+
+        print("\nEpoch:", epoch)
+
+        print("Loss:", round(loss, 3))
+
+        print("Probabilidad de éxito:",
+              round(probabilidad, 3))
+
+        print("Evento:", evento)
+
+        print("Latencia:",
+              round(latencia, 2), "segundos")
+
+    fin = datetime.datetime.now()
+
+    print("\nHora final:",
+          fin.strftime("%d/%m/%Y %H:%M:%S"))
+
+    diferencia = fin - inicio
+
+    print("Tiempo total:", diferencia)
+
+    return lista_loss, lista_latencia
