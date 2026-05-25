@@ -5,7 +5,9 @@ Fecha: 25/05/2026
 Examen Segundo Parcial - Programación Estructurada
 """
 
+# ==========================================
 # 1. IMPORTACIÓN DE BIBLIOTECAS ESTÁNDAR
+# ==========================================
 
 import datetime
 import math
@@ -13,12 +15,16 @@ import random
 import statistics
 import sys
 
+# ==========================================
 # 2. DEFINICIÓN DE CONSTANTES
+# ==========================================
 
 MAX_EPOCHS = 10
 UMBRAL_ERROR_CRITICO = 0.95
 
+# ==========================================
 # 3. FUNCIONES DEFINIDAS POR EL USUARIO
+# ==========================================
 
 def obtener_info_sistema():
     """
@@ -76,11 +82,13 @@ def calcular_rmse(predicciones, reales):
     return rmse
 
 
+# ==========================================
 # 4. PROGRAMA PRINCIPAL
+# ==========================================
 
 if __name__ == "__main__":
 
-    print("INICIANDO SIMULADOR DE AGENTES DE IA")
+    print("=== INICIANDO SIMULADOR DE AGENTES DE IA ===")
     obtener_info_sistema()
     losses, latencias = simular_metricas_entrenamiento(MAX_EPOCHS)
     promedio_loss = analizar_rendimiento(losses, latencias)
@@ -105,7 +113,7 @@ def obtener_info_sistema():
     para validar el entorno de ejecución.
     """
 
-    print("\nINFORMACIÓN DEL SISTEMA")
+    print("\n=== INFORMACIÓN DEL SISTEMA ===")
 
     print("Plataforma:", sys.platform)
 
@@ -124,7 +132,7 @@ def simular_metricas_entrenamiento(cantidad_epochs):
 
     inicio = datetime.datetime.now()
 
-    print("\nINICIANDO ENTRENAMIENTO")
+    print("\n=== INICIANDO ENTRENAMIENTO ===")
 
     print("Hora de inicio:",
           inicio.strftime("%d/%m/%Y %H:%M:%S"))
@@ -179,7 +187,7 @@ def analizar_rendimiento(lista_loss, lista_latencia):
     para analizar el entrenamiento.
     """
 
-    print("\nANÁLISIS DE RENDIMIENTO")
+    print("\n=== ANÁLISIS DE RENDIMIENTO ===")
 
     promedio = statistics.mean(lista_loss)
 
